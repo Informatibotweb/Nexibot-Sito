@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexibot: Caccia alle Orbite — Gioca online con gli amici</title>
+<meta name="description" content="Nexibot: Caccia alle Orbite è un gioco originale Nexiquar: Città manga 104×80 con 4 quartieri corretta e pavimentazioni colorate, foto con pose sensate, shop emote con set che cambia ogni ora, Token Nexiquar guadagnabili giocando, missioni, storia, mini-giochi, 12 Nexibot, Battaglia Quar con nuove armi giocattolo, skin, casse dorate e airdrop e online con gli amici tramite codice stanza, con acchiapparella, pallone insieme e chat vocale. Scarica il Nexiquar Launcher per Android, Windows, macOS e Linux.">
+<meta name="theme-color" content="#ffd400">
+<meta property="og:title" content="Nexibot: Caccia alle Orbite">
+<meta property="og:description" content="Piazza Nexiquar, mini-giochi, Battaglia Quar e online con gli amici con codice stanza. Gratis per Android, Windows, macOS e Linux.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nexibot-game.netlify.app/assets/hero-piazza.jpg">
+<meta property="og:url" content="https://nexibot-game.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nexibot: Caccia alle Orbite">
+<meta name="twitter:description" content="Piazza Nexiquar, mini-giochi, Battaglia Quar e online con gli amici con codice stanza.">
+<meta name="twitter:image" content="https://nexibot-game.netlify.app/assets/hero-piazza.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ffd400' stroke='%23111' stroke-width='6'/%3E%3Ctext x='50' y='66' font-size='52' font-family='Arial Black' font-weight='900' text-anchor='middle' fill='%23111'%3EN%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --yellow:#ffd400; --yellow2:#ffe95c; --ink:#111114; --paper:#fff8dc;
+  --pink:#ff2e88; --cyan:#00d5e8; --lime:#8ee63a; --violet:#5b2ee5;
+  --card:#17171c; --muted:#cfc9b8; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--ink);color:#fff;line-height:1.55;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:var(--yellow)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:"Arial Black",system-ui,sans-serif;letter-spacing:.2px;line-height:1.08;text-transform:uppercase}
+h2{font-size:clamp(1.7rem,5vw,2.6rem);margin-bottom:.4em}
+h2 .hl{background:var(--yellow);color:var(--ink);padding:.02em .28em;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);display:inline-block}
+.lead{color:var(--muted);font-size:1.08rem;max-width:65ch}
+section{padding:56px 0}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(17,17,20,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--yellow)}
+.nav{display:flex;align-items:center;gap:16px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Arial Black",sans-serif;text-transform:uppercase;font-size:.95rem;color:#fff;text-decoration:none}
+.logo .coin{width:36px;height:36px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;border:3px solid #000;box-shadow:2px 2px 0 var(--pink);font-size:1.1rem;flex:none}
+.nav nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:8px 10px;border-radius:10px}
+.nav nav a:hover{background:var(--yellow);color:var(--ink)}
+@media(max-width:640px){.nav nav a{padding:6px 7px;font-size:.85rem}.logo span{display:none}}
+/* hero */
+.hero{position:relative;padding:0;background:
+  repeating-linear-gradient(-45deg,rgba(255,212,0,.07) 0 14px,transparent 14px 28px),
+  radial-gradient(900px 480px at 85% -10%,rgba(255,46,136,.35),transparent 60%),
+  radial-gradient(800px 500px at 0% 110%,rgba(0,213,232,.28),transparent 60%),var(--ink)}
+.hero-grid{display:grid;gap:28px;padding:48px 0 56px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;padding:72px 0 80px}}
+.badge{display:inline-block;background:var(--pink);color:#fff;font-weight:900;text-transform:uppercase;font-size:.8rem;padding:6px 14px;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);margin-bottom:16px}
+.hero h1{font-size:clamp(2.4rem,9vw,4.6rem)}
+.hero h1 .y{color:var(--yellow);text-shadow:4px 4px 0 var(--pink)}
+.hero p.sub{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--paper);margin:18px 0 26px;max-width:52ch}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:900;text-transform:uppercase;padding:15px 26px;font-size:1rem;
+  clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);transition:transform .12s}
+.btn:hover{transform:translateY(-2px) rotate(-.5deg)}
+.btn-main{background:var(--yellow);color:var(--ink)}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 3px #fff}
+.hero .note{margin-top:16px;color:var(--muted);font-size:.95rem}
+.hero-shot{position:relative}
+.hero-shot img{border:4px solid #000;border-radius:var(--radius);box-shadow:10px 10px 0 var(--yellow);width:100%;height:auto}
+.sticker{position:absolute;right:-6px;top:-18px;background:var(--cyan);color:var(--ink);font-family:"Arial Black",sans-serif;
+  padding:10px 16px;transform:rotate(5deg);clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);font-size:.9rem;text-transform:uppercase}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.stat{background:var(--card);border:2px solid #2c2c34;border-radius:14px;padding:10px 16px;font-weight:800}
+.stat b{color:var(--yellow);font-size:1.25rem;display:block;line-height:1.1}
+/* cards */
+.grid{display:grid;gap:18px;margin-top:28px}
+@media(min-width:700px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:2px solid #2c2c34;border-radius:var(--radius);padding:22px;position:relative}
+.card h3{font-size:1.12rem;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card .ico{font-size:1.9rem;display:block;margin-bottom:10px}
+.card.hot{border-color:var(--yellow);box-shadow:6px 6px 0 rgba(255,212,0,.85)}
+/* gallery */
+.shots{display:grid;gap:16px;margin-top:28px}
+@media(min-width:700px){.shots{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.shots{grid-template-columns:repeat(3,1fr)}}
+figure{background:var(--card);border:2px solid #2c2c34;border-radius:var(--radius);overflow:hidden}
+figure img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;cursor:zoom-in}
+figcaption{padding:12px 16px;color:var(--muted);font-size:.95rem}
+figcaption b{color:#fff}
+/* video */
+.video-box{margin-top:28px;border:4px solid #000;border-radius:var(--radius);overflow:hidden;box-shadow:10px 10px 0 var(--pink);background:#000}
+video{width:100%;height:auto}
+/* steps */
+.steps{display:grid;gap:16px;margin-top:28px;counter-reset:step}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:24px;position:relative}
+.step::before{counter-increment:step;content:counter(step);position:absolute;top:-16px;left:18px;width:38px;height:38px;
+  background:var(--pink);color:#fff;border:3px solid #000;border-radius:50%;display:grid;place-items:center;
+  font-family:"Arial Black",sans-serif;font-size:1.1rem}
+.step h3{margin:10px 0 6px;font-size:1.05rem}
+.step p{color:#3d3a2e}
+code{background:var(--ink);color:var(--yellow);padding:2px 9px;border-radius:8px;font-weight:800;letter-spacing:2px}
+/* download */
+.dl{background:linear-gradient(180deg,#191920,#111114);border-block:3px solid var(--yellow)}
+.dl-grid{display:grid;gap:16px;margin-top:28px}
+@media(min-width:700px){.dl-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.dl-grid{grid-template-columns:repeat(3,1fr)}}
+.dl-card{background:var(--card);border:2px solid #2c2c34;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px}
+.dl-card.recommended{border-color:var(--lime);box-shadow:6px 6px 0 rgba(142,230,58,.8)}
+.dl-card .rec{display:none;background:var(--lime);color:var(--ink);font-weight:900;font-size:.78rem;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;align-self:flex-start}
+.dl-card.recommended .rec{display:inline-block}
+.dl-card h3{font-size:1.1rem}
+.dl-card p{color:var(--muted);font-size:.95rem;flex:1}
+.dl-card .btn{text-align:center}
+.dl-note{margin-top:22px;color:var(--muted);font-size:.95rem}
+.dl-note li{margin:4px 0 4px 20px}
+/* nexibot strip */
+.nexibot-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+@media(min-width:800px){.nexibot-strip{grid-template-columns:repeat(4,1fr)}}
+.nexibot-card{background:#f4efe2;border-radius:var(--radius);overflow:hidden;text-align:center;border:3px solid #000}
+.nexibot-card img{width:100%;height:auto}
+.nexibot-card figcaption{color:var(--ink);font-weight:900;text-transform:uppercase;padding:10px}
+/* footer */
+footer{padding:40px 0 56px;border-top:3px solid #2c2c34;color:var(--muted);font-size:.92rem}
+footer .wrap{display:grid;gap:14px}
+@media(min-width:800px){footer .wrap{grid-template-columns:1fr 1fr}}
+/* lightbox */
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:100;padding:18px}
+#lightbox.open{display:grid}
+#lightbox img{max-width:100%;max-height:88vh;border:4px solid var(--yellow);border-radius:12px}
+#lightbox button{position:absolute;top:16px;right:16px;background:var(--yellow);border:3px solid #000;color:var(--ink);
+  font-weight:900;font-size:1rem;padding:10px 18px;border-radius:12px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* miglioramenti 2026-12-14 */
+@keyframes pop-in{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:rotate(5deg) translateY(0)}50%{transform:rotate(3deg) translateY(-6px)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hero-grid>*{animation:pop-in .7s cubic-bezier(.2,.9,.25,1.2) both}
+.hero-grid>.hero-shot{animation-delay:.15s}
+.sticker{animation:floaty 3.2s ease-in-out infinite}
+.btn-main{box-shadow:5px 5px 0 var(--pink)}
+.btn-main:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--pink)}
+.marquee{background:var(--yellow);color:var(--ink);overflow:hidden;border-block:3px solid #000;}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 22s linear infinite;font-family:"Arial Black",sans-serif;text-transform:uppercase;padding:9px 0;white-space:nowrap}
+.marquee-track span{padding:0 18px}
+.card,.dl-card,.nexibot-card,figure{transition:transform .18s ease,border-color .18s ease}
+.card:hover,.dl-card:hover{transform:translateY(-4px) rotate(-.3deg);border-color:var(--yellow)}
+.nexibot-card:hover{transform:translateY(-6px) rotate(-1deg)}
+.nexibot-card img{transition:transform .25s ease}
+.nexibot-card:hover img{transform:scale(1.06)}
+.nexibot-card figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{background:var(--yellow);border:2px solid #000;border-radius:999px;padding:2px 10px;font-size:.82rem;white-space:nowrap}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.25,1.1)}
+.reveal.in{opacity:1;transform:none}
+.news{background:linear-gradient(135deg,#241a00,#17171c 55%);border-block:3px solid var(--yellow)}
+.news-grid{display:grid;gap:16px;margin-top:26px}
+@media(min-width:800px){.news-grid{grid-template-columns:repeat(3,1fr)}}
+.news-card{background:rgba(255,212,0,.08);border:2px dashed var(--yellow);border-radius:var(--radius);padding:22px}
+.news-card h3{font-size:1.05rem;margin-bottom:8px}
+.news-card p{color:var(--muted)}
+.news-card .big{font-size:2rem;display:block;margin-bottom:8px}
+footer nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+footer nav a{font-weight:700;text-decoration:none}
+footer nav a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){
+ .hero-grid>*,.sticker,.marquee-track{animation:none}
+ .reveal{opacity:1;transform:none;transition:none}
+ .card,.dl-card,.nexibot-card,figure,.nexibot-card img{transition:none}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Nexibot: Caccia alle Orbite, torna su"><span class="coin" aria-hidden="true">N</span><span>Nexibot: Caccia alle Orbite</span></a>
+    <nav aria-label="Sezioni">
+      <a href="#come-funziona">Il gioco</a>
+      <a href="#novita">Novità</a>
+      <a href="#online">Online</a>
+      <a href="#screenshot">Screenshot</a>
+      <a href="#video">Video</a>
+      <a href="#download">Scarica</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">🪐 Novità v9.0.0 · Nuovo nome, nuovo logo: Nexibot: Caccia alle Orbite</span>
+        <h1>Nexibot:<br><span class="y">Caccia alle Orbite</span></h1>
+        <p class="sub">Esplora la <strong>città manga di Nexiquar</strong> (104×80, 4 quartieri), raccogli Quar, colleziona 12 Nexibot, completa <strong>missioni e obiettivi giornalieri</strong>, compra <strong>emote nello shop che cambia ogni ora</strong> con i <strong>Token Nexiquar</strong> guadagnati giocando, sfidati nei mini-giochi e nella Battaglia Quar con nuove armi giocattolo — e gioca <strong>online con i tuoi amici veri</strong>, anche su Wi-Fi diversi, con un semplice codice stanza.</p>
+        <div class="cta-row">
+          <a class="btn btn-main" href="#download">⬇ Scarica il launcher</a>
+          <a class="btn btn-ghost" href="#online">Come funziona l'online</a>
+        </div>
+        <p class="note">Gratis · Android, Windows, macOS e Linux · Niente account, niente server da pagare</p>
+        <div class="stats" aria-label="Numeri del gioco">
+          <div class="stat"><b>12</b>Nexibot da collezionare</div>
+          <div class="stat"><b>50 bot</b>nella Battaglia Quar</div>
+          <div class="stat"><b>8 amici</b>per stanza online</div>
+          <div class="stat"><b>3</b>mini-giochi</div>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <span class="sticker">Piazza Nexiquar!</span>
+        <img src="assets/hero-piazza.jpg" width="1100" height="732" alt="Nexibot in Piazza Nexiquar, davanti al Negozio, con i cartelli Sala Giochi e Arena" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>★ Online con gli amici</span><span>★ Codice stanza</span><span>★ Città manga 🏙️</span><span>★ 4 quartieri</span><span>★ Shop emote ogni ora ⏰</span><span>★ Token Nexiquar 🎟️</span><span>★ Nuove armi giocattolo 🔫</span><span>★ Casse dorate ✨</span><span>★ Foto con pose 📸</span><span>★ Missioni 🎯</span><span>★ Acchiapparella 🏃</span><span>★ Pallone insieme ⚽</span><span>★ Chat scritta 💬</span><span>★ Voice chat 🎙️</span><span>★ 12 Nexibot</span><span>★ Battaglia Quar 50 bot</span><span>★ Nuovo mini-gioco ogni mese</span><span>★ 2 Nexibot nuovi ogni mese</span>
+    <span>★ Online con gli amici</span><span>★ Codice stanza</span><span>★ Città manga 🏙️</span><span>★ 4 quartieri</span><span>★ Shop emote ogni ora ⏰</span><span>★ Token Nexiquar 🎟️</span><span>★ Nuove armi giocattolo 🔫</span><span>★ Casse dorate ✨</span><span>★ Foto con pose 📸</span><span>★ Missioni 🎯</span><span>★ Acchiapparella 🏃</span><span>★ Pallone insieme ⚽</span><span>★ Chat scritta 💬</span><span>★ Voice chat 🎙️</span><span>★ 12 Nexibot</span><span>★ Battaglia Quar 50 bot</span><span>★ Nuovo mini-gioco ogni mese</span><span>★ 2 Nexibot nuovi ogni mese</span>
+  </div></div>
+
+  <!-- COME FUNZIONA -->
+  <section id="come-funziona">
+    <div class="wrap">
+      <h2>Come <span class="hl">funziona</span></h2>
+      <p class="lead">Parti da Piazza Nexiquar e esplora una vera <strong>città manga 104×80</strong> con 4 quartieri: cammina fino agli edifici ed entra nel Negozio, nella Sala Giochi, nella Storia o nell'Arena. Raccogli Quar, sblocca nuovi Nexibot e migliora il tuo stile.</p>
+      <div class="grid c3">
+        <article class="card">
+          <span class="ico" aria-hidden="true">🏠</span>
+          <h3>Città Nexiquar · 4 quartieri</h3>
+          <p>Il cuore del gioco ora è una città manga <strong>104×80</strong> da esplorare liberamente: <strong>Mercato dei Quar</strong>, <strong>Viale delle Insegne</strong>, <strong>Parco delle Foglie</strong> con lago e ponte e <strong>Terrazze Nexiquar</strong>, con traffico di auto manga <strong>che frenano</strong> se ti avvicini, NPC che passeggiano, segreti dorati e punti foto con <strong>pose sensate e anteprima</strong>. Pavimentazioni colorate e leggibili, niente compenetrazioni: la città è stata corretta e ripulita. Dalla Piazza partono anche i portali verso le altre zone della città.</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">📖</span>
+          <h3>Modalità Storia</h3>
+          <p>Tre capitoli con personaggi da incontrare e dialoghi da vivere: completando la storia sblocchi i mini-giochi della Sala Giochi.</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">🛍️</span>
+          <h3>Negozio · 12 Nexibot</h3>
+          <p>Spendi i Quar per collezionare 12 Nexibot diversi e compra <strong>emote</strong> da usare in Piazza, online e nelle foto. Lo shop ha un <strong>set di oggetti che cambia ogni ora</strong>, con countdown: torna a controllare! Con i <strong>Token Nexiquar</strong> 🎟️, guadagnati giocando (missioni, Battaglia, casse dorate, bonus giornaliero), prendi emote, skin armi e oggetti rari. Niente acquisti veri.</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">🏁</span>
+          <h3>Corsa ai Quar</h3>
+          <p>Corri attraverso gli anelli e raccogli più Quar possibile prima che scada il tempo. Precisione e velocità decidono il podio.</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">🧠</span>
+          <h3>Memoria Emote</h3>
+          <p>Guarda la sequenza di emote e ripetila senza sbagliare: ogni livello aggiunge un passo, un errore e sei fuori.</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">🌟</span>
+          <h3>Stelle Cadenti</h3>
+          <p>45 secondi per acchiappare più stelle possibile mentre piovono dal cielo. Semplice da capire, difficile da padroneggiare.</p>
+        </article>
+        <article class="card hot">
+          <span class="ico" aria-hidden="true">🎯</span>
+          <h3>Battaglia Quar</h3>
+          <p>Una battle royale amichevole, senza sangue: <strong>4 nuove armi giocattolo</strong> (bolle, coriandoli, palloncini, ventose) con <strong>skin armi</strong> da collezionare, <strong>casse dorate ed emote</strong>, un <strong>airdrop</strong> annunciato in partita, mappa enorme, 50 bot con nomi italiani e zona sicura che si restringe. Idee arrivate dagli amici di Mattia! Difficoltà Facile, Normale o Difficile.</p>
+        </article>
+        <article class="card hot">
+          <span class="ico" aria-hidden="true">🌐</span>
+          <h3>Online con gli amici</h3>
+          <p>Piazza insieme, tutti i mini-giochi e Battaglia Amici con persone vere, fino a 8 per stanza, anche su reti Wi-Fi diverse. Basta un codice di 6 caratteri: niente server, niente account. E ora con chat scritta 💬 e voice chat 🎙️.</p>
+        </article>
+        <article class="card hot">
+          <span class="ico" aria-hidden="true">🎯</span>
+          <h3>Missioni e obiettivi</h3>
+          <p>Alla <strong>Bacheca Missioni</strong> in Piazza trovi <strong>26 obiettivi</strong> da completare giocando: Quar raccolti, mini-giochi vinti, Battaglia, Nexibot comprati e zone esplorate. Più <strong>3 missioni giornaliere</strong> nuove ogni giorno, con bonus streak, livello, badge e personaggi in Piazza che ti affidano piccole missioni. Ricompense in Quar per tutto!</p>
+        </article>
+        <article class="card hot">
+          <span class="ico" aria-hidden="true">🎉</span>
+          <h3>Divertimento con gli amici</h3>
+          <p>In Piazza insieme ora c'è molto più da fare: <strong>acchiapparella</strong> col timer, <strong>pallone</strong> da calciare e gol da segnare, <strong>missione co-op</strong> con obiettivo comune, <strong>foto di gruppo</strong> con countdown, <strong>ballo sincronizzato</strong> e <strong>regali in Quar</strong> agli amici. Con chat scritta 💬 e voice chat 🎙️ sempre attive.</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">📱</span>
+          <h3>Due edizioni Android</h3>
+          <p><strong>TOPPISSIMO</strong> (~273 MB) per flagship come Samsung S25, grafica massima. <strong>Ottimizzata</strong> (~22 MB) per telefoni come Redmi Note 10 Pro, fluida e leggera. Stessi contenuti e salvataggi condivisi: scegli nel launcher.</p>
+        </article>
+      </div>
+
+      <div class="nexibot-strip" aria-label="Alcuni Nexibot del negozio">
+        <figure class="nexibot-card"><img src="assets/nexibot-reale.jpg" width="940" height="792" alt="Nexibot Reale con corona e scettro" loading="lazy"><figcaption><span>Reale</span><span class="price">🪙 1200</span></figcaption></figure>
+        <figure class="nexibot-card"><img src="assets/nexibot-ninja.jpg" width="940" height="792" alt="Nexibot Ninja" loading="lazy"><figcaption><span>Ninja</span><span class="price">🪙 800</span></figcaption></figure>
+        <figure class="nexibot-card"><img src="assets/nexibot-astronauta.jpg" width="940" height="792" alt="Nexibot Astronauta" loading="lazy"><figcaption><span>Astronauta</span><span class="price">🪙 900</span></figcaption></figure>
+        <figure class="nexibot-card"><img src="assets/nexibot-pirata.jpg" width="940" height="792" alt="Nexibot Pirata con cappello da capitano" loading="lazy"><figcaption><span>Pirata</span><span class="price">🪙 600</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- NOVITA E AGGIORNAMENTI -->
+  <section id="novita" class="news">
+    <div class="wrap">
+      <h2>Novità <span class="hl">v9.0.0</span> e aggiornamenti</h2>
+      <p class="lead">Il gioco cresce: <strong>ogni mese</strong> arriva un aggiornamento con un <strong>mini-gioco nuovo</strong>, una nuova immagine di caricamento e <strong>2 Nexibot nuovi</strong> nel negozio. Il launcher aggiorna tutto da solo, salvataggi al sicuro.</p>
+      <div class="news-grid">
+        <article class="news-card"><span class="big" aria-hidden="true">🎁</span><h3>Ora: nuovo nome e nuovo logo</h3><p>La v9.0.0 è il grande rebrand: il gioco si chiama <strong>Nexibot: Caccia alle Orbite</strong>, con <strong>nuovo logo originale Nexiquar</strong>, personaggi Nexibot da collezionare e Quar da raccogliere in tutta la città. Salvataggi e online con gli amici restano quelli di sempre: aggiorna tutti alla stessa versione e si riparte!</p></article>
+        <article class="news-card"><span class="big" aria-hidden="true">🏙️</span><h3>Città corretta</h3><p>Via la roba bianca: <strong>pavimentazioni colorate</strong> e leggibili in viali e Terrazze, <strong>niente compenetrazioni</strong> tra props, edifici e passaggi, e le <strong>auto manga frenano</strong> invece di attraversarti. La città 104×80 con 4 quartieri resta, ma pulita e curata.</p></article>
+        <article class="news-card"><span class="big" aria-hidden="true">📸</span><h3>Foto con pose sensate</h3><p>La modalità foto è rifatta: il Nexibot si mette da solo <strong>in posa davanti allo sfondo, rivolto verso la camera</strong>, scegli la posa (saluto, cuore, ballo, supereroe…) e vedi l'<strong>anteprima inquadrata bene</strong> prima dello scatto. Niente più foto di spalle o tagliate, anche in foto di gruppo con gli amici.</p></article>
+        <article class="news-card"><span class="big" aria-hidden="true">🔫</span><h3>Battaglia: armi, skin, casse e airdrop</h3><p><strong>4 nuove armi giocattolo</strong> — blaster a bolle, fucile a coriandoli, lancia-palloncini e arco ventosa — ognuna con stile ed effetti manga propri, più <strong>skin armi</strong> da sbloccare. In mappa più casse: comuni, rare, <strong>dorate</strong> con Quar e Token, casse emote, e un <strong>airdrop annunciato</strong> da contendersi. Anche i bot usano le nuove armi, e online è tutto sincronizzato.</p></article>
+        <article class="news-card"><span class="big" aria-hidden="true">⏰</span><h3>Shop emote che cambia ogni ora</h3><p>Nello shop compri <strong>emote</strong> da usare in Piazza, online e nelle foto. Il set di oggetti in vetrina <strong>cambia ogni ora</strong> con rarità e offerte, e un <strong>countdown</strong> ti dice quanto manca al prossimo giro: se vedi qualcosa che ti piace, prendilo prima che ruoti!</p></article>
+        <article class="news-card"><span class="big" aria-hidden="true">🎟️</span><h3>Token Nexiquar</h3><p>Nuova valuta del gioco: i <strong>Token Nexiquar</strong> si <strong>guadagnano giocando</strong> — missioni, piazzamenti in Battaglia, casse dorate e bonus giornaliero — e si spendono per emote, skin armi e oggetti rari della rotazione oraria. <strong>Niente soldi veri</strong>, solo bravura.</p></article>
+        <article class="news-card"><span class="big" aria-hidden="true">🎯</span><h3>Missioni offline</h3><p>Nuova <strong>Bacheca Missioni</strong> in Piazza Nexiquar: <strong>26 obiettivi</strong> permanenti, <strong>3 missioni giornaliere</strong> rotanti con bonus streak per i giorni consecutivi, livello e badge da sbloccare, e personaggi in Piazza che ti danno piccole missioni con ricompensa. Ogni obiettivo completato paga Quar veri per il negozio.</p></article>
+        <article class="news-card"><span class="big" aria-hidden="true">🎉</span><h3>Divertimento con gli amici</h3><p>In Piazza insieme arrivano <strong>acchiapparella</strong> 🏃, <strong>pallone</strong> ⚽ con gol e coriandoli, <strong>missione co-op</strong> con obiettivo comune e ricompensa per tutti, <strong>foto di gruppo</strong> 📸 con cornice manga da scaricare, <strong>ballo sincronizzato</strong> 💃 e <strong>regala Quar</strong> 🎁 a un amico. L'host sceglie l'attività, chat e voce restano attive.</p></article>
+        <article class="news-card"><span class="big" aria-hidden="true">💬</span><h3>Chat scritta e voice chat</h3><p>Scrivi messaggi veri 💬 e parla a voce 🎙️ con gli amici in lobby, in Piazza, nei mini-giochi e in Battaglia. La voce funziona anche su reti molto chiuse, tramite il canale di riserva cifrato della stanza; il microfono è spento di default, lo accendi solo se vuoi.</p></article>
+        <article class="news-card"><span class="big" aria-hidden="true">🎮</span><h3>Ogni mese: mini-gioco e 2 Nexibot nuovi</h3><p>A ogni aggiornamento mensile arrivano un <strong>mini-gioco nuovo</strong> nella Sala Giochi, una nuova schermata di caricamento e <strong>2 Nexibot nuovi</strong> da collezionare nel negozio. Metti da parte i Quar delle missioni: la collezione continua a crescere!</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONLINE -->
+  <section id="online" style="background:#141419;border-block:3px solid #2c2c34">
+    <div class="wrap">
+      <h2>Online con gli amici <span class="hl">in 3 passi</span></h2>
+      <p class="lead">Funziona tra Wi-Fi diversi e con i dati mobili: i dispositivi si collegano direttamente tra loro. Tutti devono avere la stessa versione del gioco (9.0.0); Ottimizzata e TOPPISSIMO possono giocare insieme.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>Crea la stanza</h3>
+          <p>Dal menu tocca <strong>🌐 Online con gli amici</strong>, scrivi il tuo nome e premi <strong>Crea stanza</strong>. Ricevi un codice di 6 caratteri, tipo <code>K7P2QX</code>.</p>
+        </div>
+        <div class="step">
+          <h3>Manda il codice</h3>
+          <p>Copia il codice e mandalo ai tuoi amici su WhatsApp. Loro aprono <strong>Online con gli amici</strong>, inseriscono il codice e premono <strong>Entra con il codice</strong>. Fino a 8 amici!</p>
+        </div>
+        <div class="step">
+          <h3>Giocate insieme</h3>
+          <p>In lobby vedete nomi, Nexibot equipaggiati e qualità della connessione. L'host sceglie Piazza, mini-gioco o Battaglia Amici e preme <strong>▶ Avvia per tutti</strong>.</p>
+        </div>
+      </div>
+      <p class="lead" style="margin-top:26px">Consiglio: chi crea la stanza fa da host, quindi meglio che abbia la connessione (e in Battaglia, il dispositivo) più potente. Se l'host chiude il gioco, la partita finisce per tutti. Il codice stanza è la vostra chiave privata: non pubblicarlo in giro.</p>
+    </div>
+  </section>
+
+  <!-- SCREENSHOT -->
+  <section id="screenshot">
+    <div class="wrap">
+      <h2>Screenshot <span class="hl">dal gioco</span></h2>
+      <p class="lead">Immagini vere dal gioco, stile manga giallo e nero. Tocca uno screenshot per ingrandirlo.</p>
+      <div class="shots">
+        <figure><img src="assets/foto-pose.jpg" width="640" height="372" alt="Due Nexibot in posa davanti alla camera alle Terrazze Nexiquar, con anteprima foto inquadrata" loading="lazy"><figcaption><b>Foto con pose sensate</b> — il Nexibot si mette in posa rivolto verso la camera, anteprima prima dello scatto: niente foto brutte.</figcaption></figure>
+        <figure><img src="assets/citta-corretta.jpg" width="640" height="372" alt="Le Terrazze Nexiquar con pavimentazioni colorate azzurre e marroni, senza superfici bianche" loading="lazy"><figcaption><b>Città corretta</b> — pavimentazioni colorate, niente compenetrazioni, auto che frenano: la città manga ripulita.</figcaption></figure>
+        <figure><img src="assets/citta-manga.jpg" width="560" height="332" alt="Nexibot nel Mercato dei Quar della nuova città manga, tra bancarelle colorate e palazzi" loading="lazy"><figcaption><b>Città manga 104×80</b> — Mercato dei Quar, Viale delle Insegne, Parco delle Foglie con lago e ponte, Terrazze Nexiquar: traffico, NPC, segreti dorati e punti foto.</figcaption></figure>
+        <figure><img src="assets/missioni.jpg" width="560" height="332" alt="La Bacheca Missioni in Piazza Nexiquar, con Nexibot davanti all'insegna MISSIONI" loading="lazy"><figcaption><b>Bacheca Missioni</b> — 26 obiettivi, 3 missioni giornaliere con streak, livello e badge: ricompense in Quar per tutto.</figcaption></figure>
+        <figure><img src="assets/battaglia.jpg" width="1100" height="732" alt="Battaglia Quar: il Nexibot Pirata con la pistola a pallini in una mappa verde enorme" loading="lazy"><figcaption><b>Battaglia Quar</b> — 51 Nexibot in mappa, pistole a pallini, ultimo rimasto vince.</figcaption></figure>
+        <figure><img src="assets/corsa-online.jpg" width="500" height="312" alt="Corsa ai Quar online in attesa degli amici prima della partenza" loading="lazy"><figcaption><b>Corsa ai Quar online</b> — stessi anelli per tutti, countdown sincronizzato.</figcaption></figure>
+        <figure><img src="assets/battaglia-online.jpg" width="500" height="312" alt="Battaglia Amici online con amici veri e bot" loading="lazy"><figcaption><b>Battaglia Amici</b> — amici veri più bot di riempimento, feed eliminazioni con i nomi veri.</figcaption></figure>
+        <figure><img src="assets/hub-ultra.jpg" width="880" height="572" alt="Piazza Nexiquar con grafica Ultra nell'edizione TOPPISSIMO" loading="lazy"><figcaption><b>Edizione TOPPISSIMO</b> — grafica Ultra per telefoni flagship.</figcaption></figure>
+        <figure><img src="assets/zona-crepe.jpg" width="640" height="412" alt="Cratere Zero, zona viola scura con crepe luminose" loading="lazy"><figcaption><b>Cratere Zero</b> — la zona più misteriosa della caccia ai Quar.</figcaption></figure>
+        <figure><img src="assets/piazza-luminosa.jpg" width="1100" height="732" alt="Piazza delle Lanterne, zona luminosa della città" loading="lazy"><figcaption><b>Piazza delle Lanterne</b> — luci, colori e Quar da raccogliere.</figcaption></figure>
+        <figure><img src="assets/via-orbite.jpg" width="1100" height="732" alt="Via delle Orbite, la strada dove inizia la caccia" loading="lazy"><figcaption><b>Via delle Orbite</b> — dove tutto è cominciato.</figcaption></figure>
+        <figure><img src="assets/hero-piazza.jpg" width="1100" height="732" alt="Nexibot davanti al Negozio in Piazza Nexiquar" loading="lazy"><figcaption><b>Piazza Nexiquar</b> — Negozio, Sala Giochi e Arena a portata di zampa.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download" class="dl">
+    <div class="wrap">
+      <h2>Scarica il <span class="hl">Nexiquar Launcher</span></h2>
+      <p class="lead">Il modo più semplice per giocare: scarica il launcher per il tuo sistema, aprilo e premi <strong>Installa</strong>. Scarica un <strong>file unico</strong> per sistema (niente file spezzettati da ricomporre), lo verifica e lo installa da solo. Quando esce una nuova versione, il launcher la aggiorna con un tocco e i salvataggi restano al sicuro.</p>
+
+      <div class="dl-grid">
+        <article class="dl-card" data-os="android">
+          <span class="rec">Consigliato per te</span>
+          <h3>🤖 Android</h3>
+          <p>Launcher Android 1.3.0 (piccolissimo). Dentro scegli l'edizione: <strong>Ottimizzata</strong> per telefoni come Redmi Note 10 Pro o <strong>TOPPISSIMO</strong> per flagship come Samsung S25.</p>
+          <a class="btn btn-main" href="https://github.com/Informatibotweb/Nexibot-Caccia-alle-Orbite/releases/download/v9.0.0/Nexiquar-Launcher-Android.apk">Scarica per Android</a>
+        </article>
+        <article class="dl-card" data-os="windows">
+          <span class="rec">Consigliato per te</span>
+          <h3>🪟 Windows</h3>
+          <p>Launcher Windows 1.3.0 in zip: estrai, apri e premi Installa. Se SmartScreen avvisa, tocca <em>Ulteriori informazioni → Esegui comunque</em>: il gioco non è firmato, è normale per un gioco indipendente gratuito.</p>
+          <a class="btn btn-main" href="https://github.com/Informatibotweb/Nexibot-Caccia-alle-Orbite/releases/download/v9.0.0/Nexiquar-Launcher-Windows.zip">Scarica per Windows</a>
+        </article>
+        <article class="dl-card" data-os="mac-arm">
+          <span class="rec">Consigliato per te</span>
+          <h3>🍎 macOS Apple Silicon</h3>
+          <p>Per Mac con chip M1, M2, M3 o M4. Launcher 1.3.0 in zip: alla prima apertura, se Gatekeeper blocca, clic destro sull'app → <em>Apri</em> → <em>Apri</em>.</p>
+          <a class="btn btn-main" href="https://github.com/Informatibotweb/Nexibot-Caccia-alle-Orbite/releases/download/v9.0.0/Nexiquar-Launcher-macOS-arm64.zip">Scarica per Mac (M1–M4)</a>
+        </article>
+        <article class="dl-card" data-os="mac-intel">
+          <span class="rec">Consigliato per te</span>
+          <h3>🍎 macOS Intel</h3>
+          <p>Per Mac con processore Intel. Launcher 1.3.0 in zip: alla prima apertura, se Gatekeeper blocca, clic destro sull'app → <em>Apri</em> → <em>Apri</em>.</p>
+          <a class="btn btn-main" href="https://github.com/Informatibotweb/Nexibot-Caccia-alle-Orbite/releases/download/v9.0.0/Nexiquar-Launcher-macOS-x64.zip">Scarica per Mac Intel</a>
+        </article>
+        <article class="dl-card" data-os="linux">
+          <span class="rec">Consigliato per te</span>
+          <h3>🐧 Linux</h3>
+          <p>Launcher Linux 1.3.0 come AppImage: rendilo eseguibile (<em>tasto destro → Proprietà → Eseguibile</em>, oppure <code style="letter-spacing:0">chmod +x</code>) e aprilo.</p>
+          <a class="btn btn-main" href="https://github.com/Informatibotweb/Nexibot-Caccia-alle-Orbite/releases/download/v9.0.0/Nexiquar-Launcher-Linux.AppImage">Scarica per Linux</a>
+        </article>
+        <article class="dl-card">
+          <h3>📦 Tutti i file</h3>
+          <p>Preferisci scaricare il gioco direttamente, o ti serve il sorgente? Nella release GitHub trovi i pacchetti completi per ogni sistema, in file unici.</p>
+          <a class="btn btn-ghost" href="https://github.com/Informatibotweb/Nexibot-Caccia-alle-Orbite/releases/tag/v9.0.0" rel="noopener">Apri la release v9.0.0</a>
+        </article>
+      </div>
+
+      <ul class="dl-note">
+        <li>Versione attuale del gioco: <strong>9.0.0</strong> · Launcher <strong>1.3.0</strong>: scarica un file unico per sistema, con ripresa del download e verifica automatica.</li>
+        <li>Su Android, alla prima installazione il telefono potrebbe chiedere di consentire l'installazione da questa app: è normale per i giochi fuori dal Play Store.</li>
+        <li>Per giocare online serve internet per tutti e la stessa versione del gioco.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:#fff">Nexibot: Caccia alle Orbite</strong> — un gioco <a href="https://nexibot-game.netlify.app" rel="noopener">Nexiquar</a> · nexibot-game.netlify.app<br>
+    Codice e download su <a href="https://github.com/Informatibotweb/Nexibot-Caccia-alle-Orbite" rel="noopener">GitHub</a> · Gioco v9.0.0 · Launcher 1.3.0</p>
+    <nav aria-label="Collegamenti footer"><a href="#come-funziona">Il gioco</a><a href="#novita">Novità</a><a href="#online">Online</a><a href="#screenshot">Screenshot</a><a href="#download">Scarica</a></nav>
+    <p><strong>Nexibot: Caccia alle Orbite</strong> è un gioco originale Nexiquar, gratuito e senza scopo di lucro: personaggi, grafica e contenuti sono originali, in stile manga urbano.</p>
+  </div>
+</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot ingrandito">
+  <button type="button" id="lightbox-close">Chiudi ✕</button>
+  <img id="lightbox-img" alt="">
+</div>
+
+<script>
+// Evidenzia il download giusto per il sistema del visitatore
+(function(){
+  var ua = navigator.userAgent || "";
+  var os = null;
+  if (/Android/i.test(ua)) os = "android";
+  else if (/Windows/i.test(ua)) os = "windows";
+  else if (/Macintosh|Mac OS X/i.test(ua)) os = "mac-arm"; // la maggior parte dei Mac recenti; Intel resta visibile
+  else if (/Linux/i.test(ua)) os = "linux";
+  if (os) {
+    var card = document.querySelector('.dl-card[data-os="' + os + '"]');
+    if (card) card.classList.add("recommended");
+  }
+})();
+// Lightbox screenshot
+(function(){
+  var box = document.getElementById("lightbox");
+  var img = document.getElementById("lightbox-img");
+  var close = document.getElementById("lightbox-close");
+  document.querySelectorAll(".shots figure img").forEach(function(el){
+    el.addEventListener("click", function(){
+      img.src = el.src; img.alt = el.alt;
+      box.classList.add("open"); close.focus();
+    });
+  });
+  function hide(){ box.classList.remove("open"); img.src = ""; }
+  close.addEventListener("click", hide);
+  box.addEventListener("click", function(e){ if (e.target === box) hide(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") hide(); });
+})();
+// Scroll reveal leggero
+(function(){
+  var els=document.querySelectorAll("section .card, section .step, section figure, section .dl-card, section .news-card, section h2, section .lead");
+  if(!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  els.forEach(function(el){el.classList.add("reveal")});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add("in"); io.unobserve(e.target);} });
+  },{threshold:.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
