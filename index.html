@@ -167,6 +167,52 @@ footer nav a:hover{text-decoration:underline}
 }
 
 </style>
+<style id="nx-kit-liquid-glass">
+/* Nexiquar kit-liquid-glass (valori esatti del kit di Mattia) */
+button:not(.piano):not(.plan):not(.card):not(.tile):not(.app-card):not(.app-tile):not([class*="-card"]):not([class*="card-"]):not([class*="-tile"]),
+.btn:not(.piano):not(.plan),.button:not(.piano):not(.plan),a[class*="btn"]:not(.piano):not(.plan),
+input[type="submit"],input[type="button"]{
+ background-color:rgba(255,255,255,.25)!important;
+ -webkit-backdrop-filter:blur(4px) saturate(120%) brightness(1.15);backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1)!important;
+ border-radius:999px!important;
+ transition:transform .4s cubic-bezier(.175,.885,.32,2.2),scale .4s cubic-bezier(.175,.885,.32,2.2),background-color .4s cubic-bezier(.175,.885,.32,2.2),box-shadow .4s cubic-bezier(.175,.885,.32,2.2)!important}
+button:not(.piano):not(.plan):not(.card):not(.tile):not([class*="-card"]):not([class*="card-"]):hover,
+.btn:not(.piano):not(.plan):hover,.button:not(.piano):not(.plan):hover{scale:1.05}
+button:not(.piano):not(.plan):not(.card):not(.tile):not([class*="-card"]):not([class*="card-"]):active,
+.btn:not(.piano):not(.plan):active,.button:not(.piano):not(.plan):active{scale:.95}
+header,nav,.navbar,.topbar,.site-header,.main-nav,.nav-bar{
+ background-color:rgba(255,255,255,.25)!important;
+ -webkit-backdrop-filter:blur(4px) saturate(120%) brightness(1.15);backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1)!important;
+ border-radius:999px;
+ transition:transform .4s cubic-bezier(.175,.885,.32,2.2),background-color .4s cubic-bezier(.175,.885,.32,2.2)}
+.card,.panel,.dialog,.modal,.tile,.piano,.plan,.app-card,.app-tile,.tool-card,.feature-card,.glass,
+[class*="-card"],[class*="card-"],[class*="-panel"],[class*="panel-"],[class*="-dialog"],[class*="-modal"]{
+ background-color:rgba(255,255,255,.25)!important;
+ -webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%);
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1)!important;
+ border-radius:24px!important;
+ transition:transform .4s cubic-bezier(.175,.885,.32,2.2),scale .4s cubic-bezier(.175,.885,.32,2.2),background-color .4s cubic-bezier(.175,.885,.32,2.2)}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="submit"]):not([type="button"]),select{
+ background-color:rgba(255,255,255,.25)!important;
+ -webkit-backdrop-filter:blur(4px) saturate(120%) brightness(1.15);backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1)!important;
+ border-radius:999px!important;
+ transition:transform .4s cubic-bezier(.175,.885,.32,2.2),background-color .4s cubic-bezier(.175,.885,.32,2.2)}
+textarea{
+ background-color:rgba(255,255,255,.25)!important;
+ -webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%);
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1)!important;
+ border-radius:26px!important}
+@supports (backdrop-filter:url(#nxKitLens)){
+ button:not(.piano):not(.plan):not(.card):not(.tile):not([class*="-card"]):not([class*="card-"]),
+ .btn:not(.piano):not(.plan),header,nav,.navbar,.topbar{
+  backdrop-filter:url(#nxKitLens) saturate(120%) brightness(1.15)}}
+@media (prefers-reduced-motion:reduce){
+ button,.btn,.button,header,nav,.card,.panel,input,select,textarea{transition:none!important}
+ button:hover,.btn:hover,.button:hover,button:active,.btn:active{scale:1}}
+</style>
 </head>
 <body>
 
@@ -470,5 +516,6 @@ footer nav a:hover{text-decoration:underline}
   els.forEach(function(el){io.observe(el)});
 })();
 </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="nxKitLens"><feGaussianBlur in="SourceGraphic" stdDeviation="50" result="blur"/><feDisplacementMap in="blur" in2="blur" scale="50" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 </body>
 </html>
